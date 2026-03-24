@@ -363,11 +363,23 @@ width="100%" height="200"></iframe>
 <script>
 
 // música
-const music=document.getElementById("music");
-document.addEventListener("click",()=>{
-music.muted=false;
-music.play();
-},{once:true});
+const music = document.getElementById("music");
+
+function activarMusica(){
+  music.muted = false;
+  music.play().catch(()=>{});
+  
+  // eliminar eventos después del primer uso
+  document.removeEventListener("touchstart", activarMusica);
+  document.removeEventListener("scroll", activarMusica);
+  document.removeEventListener("click", activarMusica);
+}
+
+/* eventos que activan la música */
+document.addEventListener("touchstart", activarMusica, {once:true});
+document.addEventListener("scroll", activarMusica, {once:true});
+document.addEventListener("click", activarMusica, {once:true});
+
 
 // countdown
 const date=new Date("2026-07-11T17:00:00");
